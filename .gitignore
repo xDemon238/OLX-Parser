@@ -1,0 +1,25 @@
+# Python / Virtual Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# Database & Dynamic Data
+*.db
+*.sqlite3
+iphone.db
+
+# User Configuration
+settings.json
+
+# IDE / Editor Settings
+.vscode/
+.idea/
+
+# OS Specific Files
+.DS_Store
+Thumbs.db
+*.html

@@ -1,54 +1,34 @@
 # OLX Parser
 
-Парсер объявлений OLX для автоматического отслеживания предложений и сохранения актуальных данных в SQLite базу данных. Проект поддерживает фильтрацию, автообновление записей и удаление устаревших объявлений.
+A parser that tracks OLX listings in a chosen category and keeps them in a SQLite database: new listings are added, the ones that disappeared are removed.
 
 ## Features
 
-- Парсинг выдачи объявлений OLX с учетом заданных лимитов.
-- Сбор детальной информации по каждому товару (название, цена, продавцы, фото, местоположение, дата).
-- Сохранение и обновление данных в локальной базе данных SQLite.
-- Автоматическое удаление из базы объявлений, потерявших актуальность.
-- Корректная обработка дат с конвертацией в русскоязычный формат.
+- Parses a listing page set in `settings.json`, up to a set number of listings.
+- Opens each new listing for details: title, price, condition, location, date, photo, seller and description.
+- Stores listings in SQLite and skips the ones that are already saved.
+- Removes listings from the database once they are no longer on the page.
+- Turns "today" in listing dates into a full date.
 
-## Tech Stack
+## Tech stack
 
 - Python 3.10+
-- requests == 2.32.3
-- beautifulsoup4 == 4.12.3
+- requests: page downloads
+- beautifulsoup4: HTML parsing
+- SQLite3: database
 
-## Installation & Usage
+## Project structure
 
-1. Клонируйте репозиторий:
-   `git clone https://github.com/xDemon238/OLX-Parser.git`
-   `cd olx-parser`
-
-2. Создайте и активируйте виртуальное окружение (опционально):
-   `python -m venv .venv`
-   `source .venv/bin/activate`  # Linux/macOS
-   `.venv\Scripts\activate`     # Windows
-
-3. Установите зависимости:
-   `pip install -r requirements.txt`
-
-4. Создайте файл конфигурации `settings.json` на основе примера:
-   Создайте файл `settings.json` и укажите в нем параметры:
-   {
-       "url": "https://www.olx.ua/d/uk/elektronika/telefony-i-sredstva-svyazi/smartfony/",
-       "count": 10
-   }
-
-5. Запустите парсер:
-   `python main.py`
-
-## Project Structure
 ```text
-OLX Parser/
+OLX-Parser/
+├── main.py              Page parsing and database updates
 ├── modules/
-│   ├── DB.py
-│   ├── date.py
-│   └── soup.py
-├── .gitignore
-├── main.py
-├── README.md
-├── requirements.txt
-└── settings.json.example
+│   ├── DB.py            SQLite: add, read and delete listings
+│   ├── date.py          Today's date in the OLX format
+│   └── soup.py          Page download with headers
+└── requirements.txt
+```
+
+## How it was made
+
+I wrote it myself. AI only helped with small things.
